@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <meta name="description" content="Find answers, browse help topics, and get support.">
+  <title>Help Center</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17243b;
+      --muted: #64748b;
+      --line: #e4eaf2;
+      --paper: #fff;
+      --canvas: #f5f8fc;
+      --blue: #315fe8;
+      --blue-dark: #2148c3;
+      --mint: #e8f7f3;
+      --lavender: #f0edff;
+      --peach: #fff1e8;
+      --sky: #e9f4ff;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    a { color: inherit; }
+    button, input { font: inherit; }
+
+    .topbar {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      max-width: 1160px;
+      padding: 0 28px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 750;
+      letter-spacing: -.02em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--blue);
+      color: white;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .topbar-link {
+      color: #475569;
+      font-size: 14px;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .topbar-link:hover, .topbar-link:focus-visible { color: var(--blue); }
+
+    .hero {
+      padding: 69px 24px 75px;
+      background:
+        radial-gradient(ellipse at 82% 18%, rgba(116, 153, 255, .18), transparent 34%),
+        radial-gradient(ellipse at 13% 96%, rgba(115, 218, 196, .16), transparent 28%),
+        #fff;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 15px;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38b99a;
+      content: "";
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(36px, 5vw, 54px);
+      letter-spacing: -.055em;
+      line-height: 1.1;
+    }
+
+    .hero-copy {
+      max-width: 510px;
+      margin: 16px auto 28px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .search-wrap {
+      position: relative;
+      max-width: 610px;
+      margin: 0 auto;
+    }
+
+    .search-icon {
+      position: absolute;
+      top: 50%;
+      left: 19px;
+      width: 19px;
+      height: 19px;
+      color: #8290a6;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 58px;
+      padding: 0 20px 0 52px;
+      border: 1px solid #dfe6f0;
+      border-radius: 13px;
+      outline: none;
+      background: white;
+      box-shadow: 0 8px 26px rgba(37, 61, 110, .08);
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .search-input::placeholder { color: #8b97aa; }
+    .search-input:focus { border-color: #7c9aff; box-shadow: 0 0 0 4px rgba(49, 95, 232, .12); }
+
+    main {
+      width: min(100% - 48px, 1050px);
+      margin: 0 auto;
+      padding: 49px 0 65px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: -.035em;
+    }
+
+    .section-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .category {
+      display: block;
+      min-height: 168px;
+      padding: 21px 19px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--paper);
+      text-align: left;
+      text-decoration: none;
+      transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+    }
+
+    .category:hover, .category:focus-visible {
+      border-color: #b6c7ff;
+      box-shadow: 0 10px 24px rgba(32, 57, 110, .08);
+      outline: none;
+      transform: translateY(-2px);
+    }
+
+    .category-icon {
+      display: grid;
+      width: 39px;
+      height: 39px;
+      place-items: center;
+      margin-bottom: 15px;
+      border-radius: 12px;
+      font-size: 19px;
+    }
+
+    .category:nth-child(1) .category-icon { background: var(--lavender); }
+    .category:nth-child(2) .category-icon { background: var(--mint); }
+    .category:nth-child(3) .category-icon { background: var(--peach); }
+    .category:nth-child(4) .category-icon { background: var(--sky); }
+
+    .category h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      letter-spacing: -.02em;
+    }
+
+    .category p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .articles-section { margin-top: 49px; }
+
+    .article-list {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--paper);
+    }
+
+    .article {
+      border-bottom: 1px solid var(--line);
+    }
+    .article:last-child { border-bottom: 0; }
+
+    .article summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 18px 21px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 650;
+      list-style: none;
+    }
+
+    .article summary::-webkit-details-marker { display: none; }
+    .article summary::after {
+      flex: 0 0 auto;
+      color: #8794a8;
+      content: "+";
+      font-size: 21px;
+      font-weight: 400;
+      line-height: 1;
+    }
+    .article[open] summary::after { content: "−"; }
+    .article summary:hover { color: var(--blue); }
+
+    .article-body {
+      max-width: 780px;
+      padding: 0 21px 19px;
+      color: #5b687d;
+      font-size: 14px;
+    }
+    .article-body p { margin: 0; }
+    .article[hidden] { display: none; }
+
+    .empty-state {
+      display: none;
+      padding: 28px 20px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+    }
+    .empty-state.visible { display: block; }
+
+    .contact-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: 46px;
+      padding: 28px 30px;
+      border: 1px solid #e4e9fb;
+      border-radius: 16px;
+      background: linear-gradient(110deg, #f0f3ff, #f7f8ff 60%, #effaf8);
+    }
+
+    .contact-panel h2 { font-size: 20px; }
+    .contact-panel p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .contact-link {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 43px;
+      padding: 0 17px;
+      border-radius: 9px;
+      background: var(--blue);
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .18s ease;
+    }
+    .contact-link:hover, .contact-link:focus-visible { background: var(--blue-dark); }
+
+    footer {
+      padding: 23px 24px 29px;
+      border-top: 1px solid var(--line);
+      color: #78859a;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .hero { padding: 54px 22px 60px; }
+      main { width: min(100% - 36px, 620px); padding-top: 37px; }
+      .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .category { min-height: 150px; }
+    }
+
+    @media (max-width: 480px) {
+      .topbar { height: 64px; padding: 0 19px; }
+      .hero { padding: 46px 18px 50px; }
+      .hero-copy { font-size: 15px; }
+      main { width: calc(100% - 32px); padding-bottom: 45px; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 3px; }
+      .category-grid { gap: 10px; }
+      .category { min-height: 151px; padding: 16px 14px; }
+      .contact-panel { align-items: flex-start; flex-direction: column; padding: 23px; }
+      .article summary { padding: 16px; }
+      .article-body { padding: 0 16px 17px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Help Center home">
+      <span class="brand-mark" aria-hidden="true">?</span>
+      <span>Help Center</span>
+    </a>
+    <a class="topbar-link" href="#contact">Contact support</a>
+  </header>
+
+  <section class="hero" aria-labelledby="page-title">
+    <p class="eyebrow">Here to help</p>
+    <h1 id="page-title">How can we help?</h1>
+    <p class="hero-copy">Search our help center or browse topics to find the answers you need.</p>
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"></circle>
+        <path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+      </svg>
+      <label for="help-search" class="visually-hidden">Search help articles</label>
+      <input id="help-search" class="search-input" type="search" placeholder="Search for answers..." autocomplete="off">
+    </div>
+  </section>
+
+  <main>
+    <section aria-labelledby="topics-heading">
+      <div class="section-heading">
+        <h2 id="topics-heading">Browse by topic</h2>
+        <p class="section-note">Explore the most common support topics</p>
+      </div>
+      <div class="category-grid">
+        <a class="category" href="#getting-started">
+          <span class="category-icon" aria-hidden="true">✦</span>
+          <h3>Getting started</h3>
+          <p>Set up and learn the basics</p>
+        </a>
+        <a class="category" href="#account-access">
+          <span class="category-icon" aria-hidden="true">♙</span>
+          <h3>Account &amp; access</h3>
+          <p>Sign-in, profile, and security</p>
+        </a>
+        <a class="category" href="#billing-payments">
+          <span class="category-icon" aria-hidden="true">◇</span>
+          <h3>Billing &amp; payments</h3>
+          <p>Plans, invoices, and payments</p>
+        </a>
+        <a class="category" href="#troubleshooting">
+          <span class="category-icon" aria-hidden="true">⌁</span>
+          <h3>Troubleshooting</h3>
+          <p>Fix common issues</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="articles-section" aria-labelledby="popular-heading">
+      <div class="section-heading">
+        <h2 id="popular-heading">Popular answers</h2>
+        <p class="section-note">Quick answers to frequently asked questions</p>
+      </div>
+      <div class="article-list" id="article-list">
+        <details class="article" id="getting-started" data-search="getting started setup create account first steps">
+          <summary>How do I get started?</summary>
+          <div class="article-body">
+            <p>Start by signing in and completing your profile. If you’re joining an existing team or service, ask your administrator for an invitation and any setup instructions.</p>
+          </div>
+        </details>
+        <details class="article" id="account-access" data-search="account access sign in login password reset security">
+          <summary>I can’t sign in. What should I do?</summary>
+          <div class="article-body">
+            <p>Check that you’re using the right email address, then try resetting your password from the sign-in screen. If your organization manages access, contact its administrator to confirm your account is active.</p>
+          </div>
+        </details>
+        <details class="article" id="billing-payments" data-search="billing payments invoice plan subscription charge">
+          <summary>Where can I find billing information?</summary>
+          <div class="article-body">
+            <p>If billing settings are available to you, look for them in your account settings. Some plans are managed by an organization administrator; contact them for invoices, plan changes, or payment questions.</p>
+          </div>
+        </details>
+        <details class="article" id="troubleshooting" data-search="troubleshooting error issue browser page not loading">
+          <summary>A page isn’t loading or something isn’t working</summary>
+          <div class="article-body">
+            <p>Refresh the page and check your internet connection. If the issue continues, try a current version of another browser and note what you were doing when the problem occurred before contacting support.</p>
+          </div>
+        </details>
+        <details class="article" data-search="contact support help request assistance">
+          <summary>How do I contact support?</summary>
+          <div class="article-body">
+            <p>Use the support contact method provided by your organization or service administrator. When you reach out, include a brief description of the issue and any error message you see. Never send your password.</p>
+          </div>
+        </details>
+      </div>
+      <p class="empty-state" id="empty-state" role="status">No matching answers. Try a different search, or contact support for help.</p>
+    </section>
+
+    <section class="contact-panel" id="contact" aria-labelledby="contact-heading">
+      <div>
+        <h2 id="contact-heading">Still need a hand?</h2>
+        <p>Reach out through your organization’s usual support channel and we’ll help you find the next step.</p>
+      </div>
+      <a class="contact-link" href="#contact-info">Contact support</a>
+    </section>
+    <p id="contact-info" class="section-note" style="margin: 12px 3px 0;">For account-specific help, contact your service or organization administrator.</p>
+  </main>
+
+  <footer>
+    <span>Help Center</span> &nbsp;·&nbsp; Find the answers you need
+  </footer>
+
+  <style>
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+  <script>
+    const searchInput = document.querySelector("#help-search");
+    const articles = [...document.querySelectorAll(".article")];
+    const emptyState = document.querySelector("#empty-state");
+
+    searchInput.addEventListener("input", () => {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      for (const article of articles) {
+        const searchableText = `${article.dataset.search} ${article.querySelector("summary").textContent} ${article.querySelector(".article-body").textContent}`.toLowerCase();
+        const matches = searchableText.includes(query);
+        article.hidden = !matches;
+        if (matches) visibleCount += 1;
+      }
+
+      emptyState.classList.toggle("visible", visibleCount === 0);
+    });
+  </script>
+</body>
+</html>
